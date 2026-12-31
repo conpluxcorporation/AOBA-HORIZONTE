@@ -1,0 +1,24 @@
+{
+  "protagonist": {
+    "outfit": "jacket",
+    "hair": "short"
+  },
+  "lia": {
+    "outfit": "casual",
+    "hair": "long"
+  },
+  "caio": {
+    "outfit": "work",
+    "hair": "short"
+  },
+  "available_outfits": [
+    "casual",
+    "jacket",
+    "work"
+  ],
+  "available_hair": [
+    "short",
+    "long",
+    "curly"
+  ]
+}
