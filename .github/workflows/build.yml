@@ -5,6 +5,9 @@ on:
 jobs:
   linux:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: "__Baixar AOBA_ Horizontes com texturas realistas__"
     steps:
       - uses: actions/checkout@v4
       - name: Instalar Godot
@@ -51,4 +54,5 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: AOBA-Linux
-          path: build/
+          path: "__Baixar AOBA_ Horizontes com texturas realistas__/build/"
+          if-no-files-found: error
