@@ -33,6 +33,22 @@ jobs:
           binary_format/embed_pck=false
           texture_format/bptc=true
           texture_format/s3tc=true
+
+          [preset.1]
+          name="Windows"
+          platform="Windows Desktop"
+          runnable=true
+          export_filter="all_resources"
+          include_filter=""
+          exclude_filter=""
+          export_path="build-windows/AOBA_Horizontes.exe"
+
+          [preset.1.options]
+          binary_format/architecture="x86_64"
+          binary_format/embed_pck=true
+          application/modify_resources=false
+          texture_format/bptc=true
+          texture_format/s3tc=true
           EOF
       - name: Importar projeto
         run: |
@@ -51,8 +67,18 @@ jobs:
           mkdir -p build
           godot --headless --path . --export-release "Linux" build/AOBA_Horizontes.x86_64
           test -s build/AOBA_Horizontes.x86_64
+      - name: Exportar Windows
+        run: |
+          mkdir -p build-windows
+          godot --headless --path . --export-release "Windows" build-windows/AOBA_Horizontes.exe
+          test -s build-windows/AOBA_Horizontes.exe
       - uses: actions/upload-artifact@v4
         with:
           name: AOBA-Linux
           path: "__Baixar AOBA_ Horizontes com texturas realistas__/build/"
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AOBA-Windows
+          path: "__Baixar AOBA_ Horizontes com texturas realistas__/build-windows/"
           if-no-files-found: error
