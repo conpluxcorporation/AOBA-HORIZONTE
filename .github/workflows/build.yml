@@ -23,11 +23,11 @@ jobs:
           wget -q https://github.com/godotengine/godot/releases/download/4.2.2-stable/Godot_v4.2.2-stable_export_templates.tpz
           unzip -q Godot_v4.2.2-stable_export_templates.tpz -d /tmp/aoba_templates
           cp /tmp/aoba_templates/templates/* ~/.local/share/godot/export_templates/4.2.2.stable/
-      - name: Exportar Linux
+      - name: Exportar Windows
         run: |
           mkdir -p build
-          godot --headless --path . --export-release "Linux" build/AOBA_Horizontes.x86_64
+          godot --headless --path . --export-release "Windows" build/AOBA_Horizontes.x86_64
       - uses: actions/upload-artifact@v4
         with:
-          name: AOBA-Linux
+          name: AOBA-Windows
           path: build/
